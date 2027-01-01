@@ -27,6 +27,8 @@ Fast, isolated by design, and built to run hundreds of accounts on one machine.
 
 ## What is RegalPanel?
 
+**Official website: [regalpanel.net](https://regalpanel.net)**
+
 RegalPanel turns a plain Linux server into a full hosting platform. From one clean web interface you create accounts, host websites, run databases, send and receive email, manage DNS, install applications, and take backups — with **every client fully separated from the others**.
 
 It is written in Go, runs as a few small services, and is designed so that a single server can hold **hundreds of accounts** while idle memory stays low.
@@ -46,6 +48,36 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 | 💾 **Backups you can trust** | Per-account backups and a full server rebuild from backup onto an empty machine. |
 | ⚡ **One-click apps** | WordPress, Laravel, Mage-OS, Node.js, and Python. |
 | 🛡️ **Signed updates** | An update installs only if it carries the maker's signature, verified on the panel before anything runs. |
+
+---
+
+## 🚀 Install in one command
+
+On a clean Linux server, over SSH as **root**:
+
+```bash
+curl -fsSL https://license.regalhost.eu/install.sh | bash
+```
+
+The installer asks for your license key, the panel hostname, and an email. It checks that the hostname points to the server, tells you exactly which DNS record is missing, and can wait for DNS to propagate. With no other answers it sets up **nginx, PHP 8.5/8.4/8.3, MariaDB, DNS, email + webmail, FTP, phpMyAdmin, Node.js and Python**. At the end it prints the panel address, the `admin` user, and a one-time password.
+
+**Unattended install** (answers on the command line):
+
+```bash
+umask 077; echo YOUR-LICENSE-KEY > /root/license.txt
+curl -fsSL https://license.regalhost.eu/install.sh | bash -s -- \
+  --key-file=/root/license.txt --hostname=panel.your-domain.com --email=you@your-domain.com
+```
+
+| Option | What it does |
+|---|---|
+| `--web=nginx` | web server: `nginx`, `apache`, `hybrid` (nginx + Apache), or `caddy` |
+| `--php=8.5,8.4` | PHP versions, newest first |
+| `--minimal` | skip email, DNS, and FTP (add them later from the panel) |
+| `--help` | all options |
+
+> The installer verifies the panel's signature by itself. You can also verify the installer against the key published on a separate domain — see the [install guide](https://regalpanel.net).
+
 
 ---
 
@@ -96,6 +128,8 @@ Per-account and whole-server backups; restore one account or rebuild a lost serv
 **Backups &amp; recovery** — per-account and whole-server backups (files, databases, mail, config); restore one account or rebuild a lost server; local and remote targets.
 
 **Apps &amp; tools** — one-click WordPress, Laravel, Mage-OS, Node.js, Python; a website builder, file manager, Web Disk, SSH/SFTP, firewall, WAF (ModSecurity), and a WHMCS module.
+
+**Billing &amp; automation (WHMCS)** — a WHMCS module provisions a hosting account automatically after checkout, then suspends, reactivates, changes the package, and terminates it on command. The client sees their tools right inside the WHMCS service page. Works with **WHMCS 7.0+** and needs no ionCube; set it up under **Integrations → API &amp; billing**.
 
 **Security** — signed and verified updates, malware scanning, fail2ban, brute-force protection, anti-tamper checks, two-factor authentication, passkeys, and audited "login as".
 

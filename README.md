@@ -1,151 +1,160 @@
-<h1 align="center">RegalPanel</h1>
+<div align="center">
 
-<p align="center"><strong>A modern web hosting control panel for Linux servers.</strong><br>
-Fast, isolated by design, and built to run hundreds of accounts on one machine.</p>
+<img src="docs/img/regalhost-logo.svg" alt="RegalPanel" width="300">
+
+# RegalPanel
+
+**A modern web hosting control panel for Linux servers.**
+Fast, isolated by design, and built to run hundreds of accounts on one machine.
+
+<a href="https://regalpanel.net">Website</a> ·
+<a href="https://regalpanel.net/tests">Tests &amp; evidence</a> ·
+<a href="docs/ARCHITECTURE.md">Architecture</a> ·
+<a href="docs/SECURITY.md">Security</a>
+
+![Made with Go](https://img.shields.io/badge/built_with-Go-00ADD8?style=flat-square&logo=go&logoColor=white)
+![Platforms](https://img.shields.io/badge/Linux-Ubuntu_%7C_AlmaLinux_%7C_Rocky-1a2350?style=flat-square&logo=linux&logoColor=white)
+![Web servers](https://img.shields.io/badge/web-nginx_%7C_Apache_%7C_OpenLiteSpeed_%7C_Caddy-0073e6?style=flat-square)
+![Status](https://img.shields.io/badge/status-actively_developed-f5b70a?style=flat-square)
+
+</div>
 
 <p align="center">
-  Website: <a href="https://regalpanel.net">regalpanel.net</a> ·
-  Tests &amp; evidence: <a href="https://regalpanel.net/tests">regalpanel.net/tests</a>
+  <img src="docs/img/en-admin-home.png" alt="RegalPanel admin dashboard" width="90%">
 </p>
 
 ---
 
 ## What is RegalPanel?
 
-RegalPanel is a control panel that turns a plain Linux server into a full hosting platform. From one clean web interface you create accounts, host websites, run databases, send and receive email, manage DNS, install applications, and take backups — each client fully separated from the others.
+RegalPanel turns a plain Linux server into a full hosting platform. From one clean web interface you create accounts, host websites, run databases, send and receive email, manage DNS, install applications, and take backups — with **every client fully separated from the others**.
 
-It is written in Go, runs as a small set of services, and is designed so that a single server can hold **hundreds of accounts** while idle memory stays low.
+It is written in Go, runs as a few small services, and is designed so that a single server can hold **hundreds of accounts** while idle memory stays low.
 
-> RegalPanel is a young product (first released in 2026). We publish our own measured test results — including the problems we found and fixed — rather than marketing claims. See [Tested, with numbers](#tested-with-numbers) and the honest [What we have **not** tested yet](#what-we-have-not-tested-yet).
-
----
-
-## Highlights
-
-- **Isolation by design** — every account runs as its own system user inside *RegalCage*, with the files, processes, and secrets of other accounts out of reach.
-- **Four web servers, switchable** — nginx, Apache, OpenLiteSpeed, and Caddy, changed from the panel without losing a single request in our tests.
-- **Light at rest** — each client's PHP starts on the first visit and sleeps when idle, so a server with hundreds of accounts idles on little memory.
-- **Email that reaches the inbox** — Postfix, Dovecot, and Rspamd with DKIM, SPF, DMARC, and BIMI, plus webmail and mailing lists.
-- **Backups you can trust** — per-account backups and a full server rebuild from backup onto an empty machine.
-- **One-click applications** — WordPress, Laravel, Mage-OS (community Magento), Node.js, and Python apps.
-- **Signed, verified updates** — an update is installed only if it carries the maker's signature, checked on the panel before anything from the package runs.
+> 🔎 **We publish our own measured test results** — including the problems we found and fixed — instead of marketing claims. See [Tested, with numbers](#-tested-with-numbers) and the honest [What we have not tested yet](#-what-we-have-not-tested-yet).
 
 ---
 
-## Features in depth
+## ✨ Highlights
 
-### Accounts &amp; isolation
-- One Linux user per account; PHP, cron, and shell all confined to the account's own home.
-- **RegalCage**: systemd sandboxing, mount namespaces, and seccomp keep accounts apart. A built-in test (Security → RegalCage) checks, from inside each account, that it cannot see others' files, processes, or secrets.
-- **RegalLimits**: per-account CPU, memory, disk I/O, and process limits.
+| | |
+|---|---|
+| 🔒 **Isolation by design** | Every account runs as its own system user inside **RegalCage** — others' files, processes, and secrets are out of reach. |
+| 🔁 **Four web servers** | nginx, Apache, OpenLiteSpeed, and Caddy — switch the whole server from the panel, without dropping a request. |
+| 🪶 **Light at rest** | Each client's PHP starts on the first visit and sleeps when idle, so hundreds of accounts idle on little memory. |
+| ✉️ **Inbox-ready email** | Postfix, Dovecot, and Rspamd with DKIM, SPF, DMARC, and BIMI — plus webmail and mailing lists. |
+| 💾 **Backups you can trust** | Per-account backups and a full server rebuild from backup onto an empty machine. |
+| ⚡ **One-click apps** | WordPress, Laravel, Mage-OS, Node.js, and Python. |
+| 🛡️ **Signed updates** | An update installs only if it carries the maker's signature, verified on the panel before anything runs. |
 
-### Websites &amp; PHP
-- nginx, Apache, OpenLiteSpeed, or Caddy — switch the whole server with one action.
-- Multiple PHP versions side by side, and a different PHP version **per folder**.
-- Each client gets their own PHP-FPM service, started on demand and stopped when idle.
-- Per-account extension picker, Composer, Git deploys.
+---
 
-### Email
-- Postfix + Dovecot + Rspamd, with spam filtering and greylisting.
-- DKIM, SPF, DMARC, and BIMI set up automatically; DNSSEC for the zone.
-- Webmail, mailing lists, one-click unsubscribe, autoresponders, sieve rules.
+## 📸 A look inside
 
-### DNS &amp; domains
-- Authoritative DNS (BIND), DNSSEC, glue records, subdomains, redirects, aliases.
-- Automatic TLS certificates for the website and for `mail.`, `webmail.`, and `panel.` names.
+### Switch the web server with one click
+nginx, Apache, OpenLiteSpeed, or Caddy — the whole server changes over in seconds.
 
-### Databases
-- MariaDB and PostgreSQL, phpMyAdmin and Adminer, per-account limits.
+![Web server switch](docs/img/en-webserver-switch.png)
 
 ### Backups &amp; recovery
-- Per-account and whole-server backups (files, databases, mail, configuration).
-- Restore a single account, or rebuild an entire lost server onto an empty machine.
-- Local and remote backup targets.
+Per-account and whole-server backups; restore one account or rebuild a lost server.
 
-### Applications &amp; tools
-- One-click WordPress, Laravel, Mage-OS, Node.js, and Python.
-- A website builder, a file manager, Web Disk, SSH/SFTP, a firewall, and a WAF (ModSecurity).
-- A WHMCS module for automation.
+![Backups](docs/img/en-backups.png)
 
-### Security
-- Signed updates, verified on the panel before anything runs.
-- Malware scanning, fail2ban, brute-force protection, anti-tamper checks.
-- Two-factor authentication, passkeys, login-as with full auditing.
+### Webmail &amp; email
+![Webmail](docs/img/en-webmail.png)
+
+<table>
+<tr>
+<td width="50%"><strong>Automatic TLS</strong><br><img src="docs/img/en-autossl.png" alt="AutoSSL"></td>
+<td width="50%"><strong>An account at a glance</strong><br><img src="docs/img/en-account.png" alt="Account"></td>
+</tr>
+<tr>
+<td width="50%"><strong>Databases</strong><br><img src="docs/img/en-database-new.png" alt="New database"></td>
+<td width="50%"><strong>Mail routing &amp; DNS</strong><br><img src="docs/img/en-mailrouting.png" alt="Mail routing"></td>
+</tr>
+<tr>
+<td width="50%"><strong>Resellers</strong><br><img src="docs/img/en-resellers.png" alt="Resellers"></td>
+<td width="50%"><strong>Signed updates</strong><br><img src="docs/img/en-updates.png" alt="Updates"></td>
+</tr>
+</table>
 
 ---
 
-## Architecture
+## 🧩 Features in depth
 
-RegalPanel runs as a few small services:
+**Accounts &amp; isolation** — one Linux user per account; PHP, cron, and shell confined to the account's home. **RegalCage** (systemd sandboxing, mount namespaces, seccomp) keeps accounts apart, with a built-in test that verifies it from inside each account. **RegalLimits** caps CPU, memory, disk I/O, and processes per account.
+
+**Websites &amp; PHP** — nginx / Apache / OpenLiteSpeed / Caddy, switchable; multiple PHP versions side by side and a different PHP **per folder**; a per-account PHP-FPM service started on demand; extension picker, Composer, Git deploys.
+
+**Email** — Postfix + Dovecot + Rspamd; DKIM, SPF, DMARC, BIMI and DNSSEC set up automatically; webmail, mailing lists, one-click unsubscribe, autoresponders, sieve rules.
+
+**DNS &amp; domains** — authoritative DNS (BIND), DNSSEC, subdomains, redirects, aliases; automatic TLS for the site and for `mail.`, `webmail.`, and `panel.` names.
+
+**Databases** — MariaDB and PostgreSQL, phpMyAdmin and Adminer, per-account limits.
+
+**Backups &amp; recovery** — per-account and whole-server backups (files, databases, mail, config); restore one account or rebuild a lost server; local and remote targets.
+
+**Apps &amp; tools** — one-click WordPress, Laravel, Mage-OS, Node.js, Python; a website builder, file manager, Web Disk, SSH/SFTP, firewall, WAF (ModSecurity), and a WHMCS module.
+
+**Security** — signed and verified updates, malware scanning, fail2ban, brute-force protection, anti-tamper checks, two-factor authentication, passkeys, and audited "login as".
+
+---
+
+## 🏗️ Architecture
+
+RegalPanel runs as a few small services so the web side never holds root:
 
 | Component | Role |
 |---|---|
-| `rgpaneld` | The web panel and API (admin, reseller, and client interfaces). |
-| `rgrootd` | The privileged worker that applies system changes in confined, audited operations. |
-| License server | A separate service that issues and verifies licenses and relays signed updates. |
+| `rgpaneld` | The web panel and API (admin, reseller, client). Runs unprivileged. |
+| `rgrootd` | The privileged worker — a fixed set of typed, audited operations. No general command channel. |
+| License server | Issues and verifies licenses and relays signed updates. |
 
-The panel and the root worker are separate on purpose: the web side never holds root, and every privileged action goes through a narrow, audited channel.
-
-**Supported systems:** Ubuntu 24.04 / 26.04 and AlmaLinux / Rocky Linux. **Architecture:** 64-bit (amd64).
+**Supported:** Ubuntu 24.04 / 26.04, AlmaLinux / Rocky Linux · **Architecture:** 64-bit (amd64). More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
-## Tested, with numbers
+## 📊 Tested, with numbers
 
-These are **our own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test yourself, is on the [tests page](https://regalpanel.net/tests).
+Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://regalpanel.net/tests).
 
-**Scale (one 8 GB server):**
-- Up to ~560 accounts created on a single 8 GB box (that also ran the test tooling).
-- Idle memory stays low thanks to on-demand PHP: ~482 accounts idle on ~1.36 GB; 550 accounts on ~1.55 GB.
-- First visit to a sleeping site wakes its PHP in about 1 second (95% under 2.2 s).
+**Scale (one 8 GB server)**
+- Up to **~560 accounts** created on a single 8 GB box (that also ran the test tooling).
+- Idle memory stays low thanks to on-demand PHP: **~482 accounts idle on ~1.36 GB**; 550 on ~1.55 GB.
+- First visit to a sleeping site wakes its PHP in **~1 s** (95% under 2.2 s).
 
-**Reliability:**
-- Three panel updates in a row with sites live: 94,115 requests, 0 failed.
-- Panel stopped completely for 60 seconds: 25,204 requests served, 0 failed (websites do not depend on the panel being up).
-- License server unreachable: websites and panel kept working.
+**Reliability**
+- Three panel updates in a row with sites live: **94,115 requests, 0 failed**.
+- Panel stopped for 60 s: **25,204 requests served, 0 failed** (sites don't depend on the panel being up).
 
-**Isolation &amp; recovery:**
-- 3,528 isolation checks across 294 accounts, 0 failures.
-- A lost server rebuilt from backup onto an empty machine: 11 accounts in 116 seconds; databases identical row by row.
+**Isolation &amp; recovery**
+- **3,528 isolation checks** across 294 accounts, **0 failures**.
+- A lost server rebuilt from backup onto an empty machine: **11 accounts in 116 s**, databases identical row by row.
 
-**Code quality:**
-- Automatic data-isolation tests: every panel endpoint requested with another client's IDs must refuse.
-- Fuzzing of the parts that read outside data: 41.2 million iterations, no crash in the shipped version.
-- Go race detector: clean. Known-vulnerability database (govulncheck): none in our code.
+**Code quality**
+- Per-endpoint data-isolation tests; **41.2 M** fuzzing iterations with no crash in the shipped version; Go race detector clean; `govulncheck` finds none in our code.
 
 ---
 
-## What we have **not** tested yet
+## 🧭 What we have **not** tested yet
 
-We keep this list public on purpose.
+We keep this public on purpose.
 
-- No independent/external security audit or penetration test.
-- No same-hardware benchmark against cPanel, Plesk, or DirectAdmin — so we do **not** claim to be faster than them.
-- No measurement at 1,000–1,500 accounts with realistic concurrent traffic (needs a larger server; in progress).
-- No full migration of a real, complex cPanel account in this round.
-- No multi-year production history — the product is from 2026.
-
----
-
-## Screenshots
-
-> Add real screenshots of your panel here (dashboard, RegalCage isolation test, backups, email). Place images in `docs/img/` and reference them below.
-
-| Dashboard | RegalCage isolation | Backups |
-|---|---|---|
-| `docs/img/dashboard.png` | `docs/img/regalcage.png` | `docs/img/backups.png` |
+- ❌ No independent/external security audit or penetration test.
+- ❌ No same-hardware benchmark vs cPanel / Plesk / DirectAdmin — so we do **not** claim to be faster.
+- ⏳ No measurement at 1,000–1,500 accounts with realistic concurrent traffic (larger server; in progress).
+- ⏳ No full migration of a real, complex cPanel account in this round.
+- 🕒 No multi-year production history — the product is from 2026.
 
 ---
 
-## Documentation
+## 📚 Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security model](docs/SECURITY.md)
-- [Testing &amp; evidence](https://regalpanel.net/tests)
+- [Tests &amp; evidence](https://regalpanel.net/tests)
 
----
+## 📬 Contact
 
-## Contact
-
-Questions or a security report: **support@regalpanel.net**
-(The security address is also published at `/.well-known/security.txt` on every server.)
+Questions or a security report: **support@regalpanel.net** (also at `/.well-known/security.txt` on every server).

@@ -80,10 +80,14 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 | Administrators and support staff | 1 | unlimited | unlimited |
 | Web servers, PHP, Node.js, Python, WordPress, SSL | ✅ | ✅ | ✅ |
 | Mail server, Roundcube webmail, DNS, DNSSEC | ✅ | ✅ | ✅ |
-| Account isolation, firewall, malware scanner, encrypted backup | ✅ | ✅ | ✅ |
+| Account isolation, firewall, encrypted backup | ✅ | ✅ | ✅ |
 | Resellers, API, WHMCS module, migration | ✅ | ✅ | ✅ |
 | RegalMail (our own webmail, calendar, contacts) | — | ✅ | ✅ |
 | WAF (ModSecurity with OWASP rules) | — | ✅ | ✅ |
+| Malware scanner | — | ✅ | ✅ |
+| Website builder | — | ✅ | ✅ |
+| Cloudflare connection | — | ✅ | ✅ |
+| SEO tools, Google Search Console and Analytics | — | ✅ | ✅ |
 | Your own brand in the panel | — | ✅ | ✅ |
 | Custom RegalCage rules | — | ✅ | ✅ |
 

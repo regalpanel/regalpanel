@@ -2,6 +2,10 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.59.0 — 2027-01-01 — What the Free license includes
+- The malware scanner, website builder, Cloudflare connection, SEO tools and Google Search Console / Analytics are now part of **Pro** and **Unlimited**. On **Free** they are hidden, refused by the server side, and nothing of them runs in the background.
+- Websites already published with the builder stay online.
+
 ## 1.58.0 — 2027-01-01 — Free, Pro and Unlimited licenses; sender logos fixed
 - **Free license**: EUR 0, does not expire, 5 customer accounts, 5 websites, 5 databases, 1 administrator. **Pro** (EUR 15.99/month) has 50 accounts and every feature; **Unlimited** (EUR 28.99/month) has no limits. Prices exclude VAT. See [pricing](https://www.regalpanel.net/pricing/).
 - The limits are in the signed license and enforced by the panel's server side: the WAF, RegalMail, white label and custom RegalCage rules are refused on Free. Isolation between accounts is the same in every license.

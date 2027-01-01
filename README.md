@@ -205,6 +205,7 @@ We keep this public on purpose.
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security model](docs/SECURITY.md)
+- [Changelog](CHANGELOG.md)
 - [Tests &amp; evidence](https://regalpanel.net/tests)
 
 ## 📬 Contact

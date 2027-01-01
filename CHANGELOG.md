@@ -2,6 +2,21 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.62.0 — 2027-01-01 — Your logo with the Pro license
+- With **Pro**, the panel's logo can be replaced with your company's (Appearance → Logo): in the panel, on the sign-in page and in the emails the panel sends. The name, colours and the rest of the brand stay in **Unlimited**.
+- **Fixed:** after a move to a license without a brand, the old logo could still appear in the emails sent by the panel.
+
+## 1.61.0 — 2027-01-01 — Faster Caddy and nginx + Apache
+- PHP pages on **Caddy** answer **3.6×** faster and on **nginx + Apache 2.6×** faster (measured, 505 websites). Every website keeps its own connections to Apache for a moment; a connection never passes from one client to another, so isolation is unchanged.
+- **Caddy:** a change to one website takes 3–4 seconds instead of more than 20, on a server with 505 websites.
+- **Fixed:** with more than about 500 websites, nginx did not start after the server rebooted, because the system let it open only 1,024 files.
+- Updating the panel uses far less of the processor when there are many clients.
+- **Licenses:** your own brand in the panel (name, logo, colours) is now part of **Unlimited** only.
+
+## 1.60.0 — 2027-01-01 — License limits
+- The limits of the license are also checked when a subdomain gets a domain name of its own, and common endings such as `com.ro` cannot be added as a domain.
+- After a move to a smaller license everything works for 7 days; then only deleting is possible until the server is within the limits. Websites, databases and email do not stop.
+
 ## 1.59.0 — 2027-01-01 — What the Free license includes
 - The malware scanner, website builder, Cloudflare connection, SEO tools and Google Search Console / Analytics are now part of **Pro** and **Unlimited**. On **Free** they are hidden, refused by the server side, and nothing of them runs in the background.
 - Websites already published with the builder stay online.

@@ -4,16 +4,19 @@
 
 # RegalPanel
 
-**A modern web hosting control panel for Linux servers.**
-Fast, isolated by design, and built to run hundreds of accounts on one machine.
+**A web hosting control panel for Linux VPS and dedicated servers — free for 5 accounts.**
+Websites, email, DNS, SSL, databases, backup and WordPress, with resellers and WHMCS. An alternative to cPanel &amp; WHM, Plesk and DirectAdmin.
 
-<a href="https://regalpanel.net">Website</a> ·
-<a href="https://regalpanel.net/tests">Tests &amp; evidence</a> ·
+<a href="https://www.regalpanel.net">Website</a> ·
+<a href="https://www.regalpanel.net/demo/">Live demo</a> ·
+<a href="https://www.regalpanel.net/free-hosting-control-panel/">Free license</a> ·
+<a href="https://www.regalpanel.net/docs/">Documentation</a> ·
+<a href="https://www.regalpanel.net/tests">Tests &amp; evidence</a> ·
 <a href="docs/ARCHITECTURE.md">Architecture</a> ·
 <a href="docs/SECURITY.md">Security</a>
 
 ![Made with Go](https://img.shields.io/badge/built_with-Go-00ADD8?style=flat-square&logo=go&logoColor=white)
-![Platforms](https://img.shields.io/badge/Linux-Ubuntu_%7C_AlmaLinux_%7C_Rocky-1a2350?style=flat-square&logo=linux&logoColor=white)
+![Platforms](https://img.shields.io/badge/Linux-Ubuntu_%7C_Debian_%7C_AlmaLinux_%7C_Rocky-1a2350?style=flat-square&logo=linux&logoColor=white)
 ![Web servers](https://img.shields.io/badge/web-nginx_%7C_Apache_%7C_OpenLiteSpeed_%7C_Caddy-0073e6?style=flat-square)
 ![Status](https://img.shields.io/badge/status-actively_developed-f5b70a?style=flat-square)
 
@@ -27,7 +30,7 @@ Fast, isolated by design, and built to run hundreds of accounts on one machine.
 
 ## What is RegalPanel?
 
-**Official website: [regalpanel.net](https://regalpanel.net)**
+**Official website: [www.regalpanel.net](https://www.regalpanel.net)**
 
 RegalPanel turns a plain Linux server into a full hosting platform. From one clean web interface you create accounts, host websites, run databases, send and receive email, manage DNS, install applications, and take backups — with **every client fully separated from the others**.
 
@@ -55,12 +58,12 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 
 | | |
 |---|---|
-| **Operating system** | Ubuntu 24.04 / 26.04 LTS, or AlmaLinux / Rocky Linux |
+| **Operating system** | Ubuntu 22.04 / 24.04 / 26.04 LTS, Debian 12 / 13, AlmaLinux or Rocky Linux 9 / 10 |
 | **Architecture** | 64-bit (amd64) |
 | **Server** | A clean install — don't pre-install Apache, MySQL, PHP, etc.; RegalPanel sets them up |
 | **Access** | `root` over SSH, and one static IPv4 address |
 | **DNS** | A hostname that points to the server (the installer checks it and can wait for DNS) |
-| **License** | A RegalPanel license key — [the Free license](https://www.regalpanel.net/pricing/) costs €0 and does not expire |
+| **License** | None needed to start: the installer activates [the Free license](https://www.regalpanel.net/free-hosting-control-panel/) by itself. For Pro and Unlimited, a license key |
 | **Memory** | Runs on modest hardware; ~2 GB to try, **4 GB+** for real hosting, more as accounts grow |
 | **Disk** | ~20 GB for the system, plus room for your accounts' data |
 
@@ -73,7 +76,7 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 
 | | **Free** | **Pro** | **Unlimited** |
 |---|:---:|:---:|:---:|
-| **Price per server, without VAT** | **€0**, no expiry | **€15.99** / month | **€28.99** / month |
+| **Price per server** | **€0**, no expiry | **€15.99** / month | **€28.99** / month |
 | Customer accounts | 5 | 50 | unlimited |
 | Websites (domains) | 5 | unlimited | unlimited |
 | Databases | 5 | unlimited | unlimited |
@@ -88,22 +91,29 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 | Website builder | — | ✅ | ✅ |
 | Cloudflare connection | — | ✅ | ✅ |
 | SEO tools, Google Search Console and Analytics | — | ✅ | ✅ |
-| Your own brand in the panel | — | ✅ | ✅ |
+| The panel with your company's logo | — | ✅ | ✅ |
+| Your own brand in the panel (name, logo, colours) | — | — | ✅ |
 | Custom RegalCage rules | — | ✅ | ✅ |
 
-One Free license per customer and per server. Full table: **[regalpanel.net/pricing](https://www.regalpanel.net/pricing/)**
+The Free license is tied to the server's IPv4 address, one per address, and is deleted automatically after 14 days without activity. Order [Pro](https://www.regalhost.eu/store/regalpanel-license/license-regalpanel-pro) or [Unlimited](https://www.regalhost.eu/store/regalpanel-license/license-regalpanel-unlimited). Full table: **[regalpanel.net/pricing](https://www.regalpanel.net/pricing/)**
 
 ---
 
 ## 🚀 Install in one command
 
-On a clean Linux server, over SSH as **root**:
+On a clean Linux server, over SSH as **root**. **Free license, no key and no account:**
+
+```bash
+curl -fsSL https://license.regalhost.eu/install.sh | bash -s -- --free
+```
+
+**With a Pro or Unlimited key** (press Enter at the key for the Free license):
 
 ```bash
 curl -fsSL https://license.regalhost.eu/install.sh | bash
 ```
 
-The installer asks for your license key, the panel hostname, and an email. It checks that the hostname points to the server, tells you exactly which DNS record is missing, and can wait for DNS to propagate. With no other answers it sets up **nginx, PHP 8.5/8.4/8.3, MariaDB, DNS, email + webmail, FTP, phpMyAdmin, Node.js and Python**. At the end it prints the panel address, the `admin` user, and a one-time password.
+The installer asks for the panel hostname and an email. It checks that the hostname points to the server, tells you exactly which DNS record is missing, and can wait for DNS to propagate. With no other answers it sets up **nginx, PHP 8.5/8.4/8.3, MariaDB, DNS, email + webmail, FTP, phpMyAdmin, Node.js and Python**. At the end it prints the panel address, the `admin` user, and a one-time password.
 
 **Unattended install** (answers on the command line):
 
@@ -120,7 +130,7 @@ curl -fsSL https://license.regalhost.eu/install.sh | bash -s -- \
 | `--minimal` | skip email, DNS, and FTP (add them later from the panel) |
 | `--help` | all options |
 
-> The installer verifies the panel's signature by itself. You can also verify the installer against the key published on a separate domain — see the [install guide](https://regalpanel.net).
+> The installer verifies the panel's signature by itself. You can also verify the installer against the key published on a separate domain — see [Verify](https://www.regalpanel.net/verify-license/) and the [documentation](https://www.regalpanel.net/docs/).
 
 
 ---
@@ -189,13 +199,13 @@ RegalPanel runs as a few small services so the web side never holds root:
 | `rgrootd` | The privileged worker — a fixed set of typed, audited operations. No general command channel. |
 | License server | Issues and verifies licenses and relays signed updates. |
 
-**Supported:** Ubuntu 24.04 / 26.04, AlmaLinux / Rocky Linux · **Architecture:** 64-bit (amd64). More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Supported:** Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, AlmaLinux / Rocky Linux 9 / 10 · **Architecture:** 64-bit (amd64). More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
 ## 📊 Tested, with numbers
 
-Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://regalpanel.net/tests).
+Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://www.regalpanel.net/tests).
 
 **Security self-audit (our own, not a third party):** a read-only audit on a test server — code review plus automated checks of authorization, tenant isolation, TLS, the licensing, injection/traversal/SSRF, open-relay/open-resolver, and the kernel sandbox — found **0 critical or high issues**, and **cross-tenant isolation was confirmed from the API** (a logged-in client cannot read another account's data). A third-party audit is still **not** done.
 
@@ -203,8 +213,20 @@ Our **own** measurements on test machines — not an independent audit. Full det
 - **1,000 of 1,000 websites served on every web server** (nginx, OpenLiteSpeed, Apache, Caddy), **0 failed**.
 - **720 isolation checks, 0 failures** at 1,000 accounts.
 - Idle at 1,000 accounts: **~3–3.4 GB**; at the peak, with all PHP awake at once, memory approaches the box's 16 GB — so the ceiling is how many clients are active at once, not how many exist.
-- PHP throughput on warm sites: **OpenLiteSpeed 1,961 req/s, nginx 939, Caddy 160, Apache 121**. Apache and Caddy isolate each client with mpm-itk (a process per connection, switched to the client's user, no kept backend connection), so they trade throughput for isolation; nginx and OpenLiteSpeed isolate with per-user PHP-FPM pools. All four isolate equally — for heavy traffic, choose nginx or OpenLiteSpeed.
+- All four web servers isolate clients equally; the speed of each is in the table below.
 - A panel update with 1,000 sites keeps the **client sites up** (configs are rewritten while the running server keeps serving, then a graceful reload); only the admin panel restarts for a few seconds.
+
+**Web server speed (version 1.61.0, 2 cores, 8 GB, 505 websites)**
+
+| PHP requests per second | Before 1.61.0 | Now |
+|---|---:|---:|
+| nginx | — | **1,844** |
+| OpenLiteSpeed | — | **1,636** |
+| nginx + Apache | 547 | **1,426** |
+| Apache | 1,181 | **1,239** |
+| Caddy | 301 | **1,071** |
+
+Median of 3 runs, 0 failed; traffic on 20 websites, 20 requests at a time over kept connections, the test program on the same machine. With a new connection for every request: nginx 1,615, OpenLiteSpeed 1,318, nginx + Apache 1,204, Caddy 847, Apache 370. Do not compare with the 16 GB server above.
 
 **Scale (one 8 GB server)**
 - Up to **~560 accounts** created on a single 8 GB box (that also ran the test tooling).
@@ -236,12 +258,23 @@ We keep this public on purpose.
 
 ---
 
+## 🔁 Coming from another panel
+
+Accounts are moved over SSH or from backup files, with websites, databases, mailboxes, DNS, cron jobs and passwords.
+
+- [cPanel alternative](https://www.regalpanel.net/cpanel-alternative/) and [what a cPanel license costs in 2027](https://www.regalpanel.net/cpanel-price/)
+- [Plesk alternative](https://www.regalpanel.net/plesk-alternative/) · [DirectAdmin alternative](https://www.regalpanel.net/directadmin-alternative/)
+- [CyberPanel alternative](https://www.regalpanel.net/cyberpanel-alternative/) · [HestiaCP alternative](https://www.regalpanel.net/hestiacp-alternative/) · [CloudPanel alternative](https://www.regalpanel.net/cloudpanel-alternative/) · [aaPanel alternative](https://www.regalpanel.net/aapanel-alternative/)
+- [Side-by-side comparison of 8 panels](https://www.regalpanel.net/compare/)
+
+---
+
 ## 📚 Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security model](docs/SECURITY.md)
 - [Changelog](CHANGELOG.md)
-- [Tests &amp; evidence](https://regalpanel.net/tests)
+- [Tests &amp; evidence](https://www.regalpanel.net/tests)
 
 ## 📬 Contact
 

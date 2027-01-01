@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/img/regalhost-logo.svg" alt="RegalPanel" width="300">
+<img src="docs/img/regalpanel-logo.svg" alt="RegalPanel" width="120">
 
 # RegalPanel
 

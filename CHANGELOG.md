@@ -2,6 +2,11 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.58.0 — 2027-01-01 — Free, Pro and Unlimited licenses; sender logos fixed
+- **Free license**: EUR 0, does not expire, 5 customer accounts, 5 websites, 5 databases, 1 administrator. **Pro** (EUR 15.99/month) has 50 accounts and every feature; **Unlimited** (EUR 28.99/month) has no limits. Prices exclude VAT. See [pricing](https://www.regalpanel.net/pricing/).
+- The limits are in the signed license and enforced by the panel's server side: the WAF, RegalMail, white label and custom RegalCage rules are refused on Free. Isolation between accounts is the same in every license.
+- Fixed: sender logos in the webmail never appeared in 1.57.1 — the picture was requested outside the session address. They now show, with the site's icon as a fallback, and **only when DMARC passed**, so a forged sender never gets a brand's logo.
+
 ## 1.57.1 — 2027-01-01 — DNS TTL, webmail BIMI, security hardening
 - DNS zone editor: TTL choices like Cloudflare (Auto, 1 min … 12 hr) plus **1 day**. "Auto" uses the zone's default TTL.
 - Webmail now shows the **sender domain's BIMI logo** next to received mail — looked up and sanitized on the server, so the reader's IP is never exposed to the logo host.

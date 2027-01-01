@@ -60,12 +60,34 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 | **Server** | A clean install — don't pre-install Apache, MySQL, PHP, etc.; RegalPanel sets them up |
 | **Access** | `root` over SSH, and one static IPv4 address |
 | **DNS** | A hostname that points to the server (the installer checks it and can wait for DNS) |
-| **License** | A RegalPanel license key |
+| **License** | A RegalPanel license key — [the Free license](https://www.regalpanel.net/pricing/) costs €0 and does not expire |
 | **Memory** | Runs on modest hardware; ~2 GB to try, **4 GB+** for real hosting, more as accounts grow |
 | **Disk** | ~20 GB for the system, plus room for your accounts' data |
 
 > These are practical guidelines, not a hard spec. How many accounts a server holds depends on how many are active at once — see [Tested, with numbers](#-tested-with-numbers).
 
+
+---
+
+## 💶 Licenses and pricing
+
+| | **Free** | **Pro** | **Unlimited** |
+|---|:---:|:---:|:---:|
+| **Price per server, without VAT** | **€0**, no expiry | **€15.99** / month | **€28.99** / month |
+| Customer accounts | 5 | 50 | unlimited |
+| Websites (domains) | 5 | unlimited | unlimited |
+| Databases | 5 | unlimited | unlimited |
+| Administrators and support staff | 1 | unlimited | unlimited |
+| Web servers, PHP, Node.js, Python, WordPress, SSL | ✅ | ✅ | ✅ |
+| Mail server, Roundcube webmail, DNS, DNSSEC | ✅ | ✅ | ✅ |
+| Account isolation, firewall, malware scanner, encrypted backup | ✅ | ✅ | ✅ |
+| Resellers, API, WHMCS module, migration | ✅ | ✅ | ✅ |
+| RegalMail (our own webmail, calendar, contacts) | — | ✅ | ✅ |
+| WAF (ModSecurity with OWASP rules) | — | ✅ | ✅ |
+| Your own brand in the panel | — | ✅ | ✅ |
+| Custom RegalCage rules | — | ✅ | ✅ |
+
+One Free license per customer and per server. Full table: **[regalpanel.net/pricing](https://www.regalpanel.net/pricing/)**
 
 ---
 

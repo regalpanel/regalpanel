@@ -2,6 +2,12 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.57.0 — 2027-01-01 — Stable: 1,000 accounts, Ubuntu 26.04
+- **Stable release.** Code review of the panel and the license server, plus `go vet`, the full test suite, and `govulncheck`, all clean on both.
+- Fixed: nginx would not start on Ubuntu 26.04 — nginx 1.25.1+ rejects the old `listen ... http2` directive; the panel now writes `http2 on;` on new nginx. After the fix nginx served all 1,000 sites.
+- Measured on a 16 GB / 4-core server at **1,000 accounts**: 1,000 of 1,000 sites served on every web server (nginx, OpenLiteSpeed, Apache, Caddy), 0 failed; 720 isolation checks, 0 failures; idle ~3–3.4 GB. A panel update with 1,000 sites keeps client sites up (graceful reload); only the admin panel restarts briefly.
+- License: confirmed a client cannot raise their own package or add servers — plan limits are inside the signed, machine-bound lease, server count is enforced server-side, and package/limit endpoints are admin/reseller only.
+
 ## 1.56.0 — 2027-01-01 — Scale: hundreds of accounts on one server
 - Each client's PHP now starts on the first visit and sleeps when idle, so a server with hundreds of accounts starts on little memory instead of starting every service at once.
 - Account creation stays fast even with hundreds of accounts on the server.

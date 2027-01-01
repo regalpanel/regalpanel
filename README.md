@@ -171,6 +171,13 @@ RegalPanel runs as a few small services so the web side never holds root:
 
 Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://regalpanel.net/tests).
 
+**Scale (one 16 GB server, 4 cores — 1,000 accounts)**
+- **1,000 of 1,000 websites served on every web server** (nginx, OpenLiteSpeed, Apache, Caddy), **0 failed**.
+- **720 isolation checks, 0 failures** at 1,000 accounts.
+- Idle at 1,000 accounts: **~3–3.4 GB**; at the peak, with all PHP awake at once, memory approaches the box's 16 GB — so the ceiling is how many clients are active at once, not how many exist.
+- PHP throughput on warm sites: **OpenLiteSpeed 1,961 req/s, nginx 939, Caddy 160, Apache 121**. Apache and Caddy isolate each client with mpm-itk (a process per connection, switched to the client's user, no kept backend connection), so they trade throughput for isolation; nginx and OpenLiteSpeed isolate with per-user PHP-FPM pools. All four isolate equally — for heavy traffic, choose nginx or OpenLiteSpeed.
+- A panel update with 1,000 sites keeps the **client sites up** (configs are rewritten while the running server keeps serving, then a graceful reload); only the admin panel restarts for a few seconds.
+
 **Scale (one 8 GB server)**
 - Up to **~560 accounts** created on a single 8 GB box (that also ran the test tooling).
 - Idle memory stays low thanks to on-demand PHP: **~482 accounts idle on ~1.36 GB**; 550 on ~1.55 GB.
@@ -195,7 +202,7 @@ We keep this public on purpose.
 
 - ❌ No independent/external security audit or penetration test.
 - ❌ No same-hardware benchmark vs cPanel / Plesk / DirectAdmin — so we do **not** claim to be faster.
-- ⏳ No measurement at 1,000–1,500 accounts with realistic concurrent traffic (larger server; in progress).
+- ⏳ No measurement at 1,500 accounts, or large sites with many real concurrent visitors (1,000 accounts measured — see above).
 - ⏳ No full migration of a real, complex cPanel account in this round.
 - 🕒 No multi-year production history — the product is from 2026.
 

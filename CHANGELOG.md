@@ -2,6 +2,13 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.57.1 — 2027-01-01 — DNS TTL, webmail BIMI, security hardening
+- DNS zone editor: TTL choices like Cloudflare (Auto, 1 min … 12 hr) plus **1 day**. "Auto" uses the zone's default TTL.
+- Webmail now shows the **sender domain's BIMI logo** next to received mail — looked up and sanitized on the server, so the reader's IP is never exposed to the logo host.
+- License server: a **parallel nulled/tamper watch** reads the activation log for copied/shared keys and scanners, emails the operator with full attribution (license, customer, IP, geo zone, machine), and auto-blocks clear scanners (a small WAF on the agent endpoints). It never auto-blocks a known customer.
+- Hardening: the panel databases are no longer world-readable (0640, datadir 0750).
+- Security self-audit on a test server: 0 critical/high; cross-tenant isolation confirmed from the API.
+
 ## 1.57.0 — 2027-01-01 — Stable: 1,000 accounts, Ubuntu 26.04
 - **Stable release.** Code review of the panel and the license server, plus `go vet`, the full test suite, and `govulncheck`, all clean on both.
 - Fixed: nginx would not start on Ubuntu 26.04 — nginx 1.25.1+ rejects the old `listen ... http2` directive; the panel now writes `http2 on;` on new nginx. After the fix nginx served all 1,000 sites.

@@ -171,6 +171,8 @@ RegalPanel runs as a few small services so the web side never holds root:
 
 Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://regalpanel.net/tests).
 
+**Security self-audit (our own, not a third party):** a read-only audit on a test server — code review plus automated checks of authorization, tenant isolation, TLS, the licensing, injection/traversal/SSRF, open-relay/open-resolver, and the kernel sandbox — found **0 critical or high issues**, and **cross-tenant isolation was confirmed from the API** (a logged-in client cannot read another account's data). A third-party audit is still **not** done.
+
 **Scale (one 16 GB server, 4 cores — 1,000 accounts)**
 - **1,000 of 1,000 websites served on every web server** (nginx, OpenLiteSpeed, Apache, Caddy), **0 failed**.
 - **720 isolation checks, 0 failures** at 1,000 accounts.

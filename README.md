@@ -51,6 +51,24 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 
 ---
 
+## ✅ Requirements
+
+| | |
+|---|---|
+| **Operating system** | Ubuntu 24.04 / 26.04 LTS, or AlmaLinux / Rocky Linux |
+| **Architecture** | 64-bit (amd64) |
+| **Server** | A clean install — don't pre-install Apache, MySQL, PHP, etc.; RegalPanel sets them up |
+| **Access** | `root` over SSH, and one static IPv4 address |
+| **DNS** | A hostname that points to the server (the installer checks it and can wait for DNS) |
+| **License** | A RegalPanel license key |
+| **Memory** | Runs on modest hardware; ~2 GB to try, **4 GB+** for real hosting, more as accounts grow |
+| **Disk** | ~20 GB for the system, plus room for your accounts' data |
+
+> These are practical guidelines, not a hard spec. How many accounts a server holds depends on how many are active at once — see [Tested, with numbers](#-tested-with-numbers).
+
+
+---
+
 ## 🚀 Install in one command
 
 On a clean Linux server, over SSH as **root**:

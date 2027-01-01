@@ -202,7 +202,7 @@ Our **own** measurements on test machines — not an independent audit. Full det
 
 We keep this public on purpose.
 
-- ❌ No independent/external security audit or penetration test.
+- ✅ Our own full security audit passed on a test server (0 critical/high; cross-tenant isolation confirmed from the API). ❌ It has **not** yet been audited by an independent/third-party security firm.
 - ❌ No same-hardware benchmark vs cPanel / Plesk / DirectAdmin — so we do **not** claim to be faster.
 - ⏳ No measurement at 1,500 accounts, or large sites with many real concurrent visitors (1,000 accounts measured — see above).
 - ⏳ No full migration of a real, complex cPanel account in this round.

@@ -46,7 +46,7 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 |---|---|
 | 🔒 **Isolation by design** | Every account runs as its own system user inside **RegalCage** — others' files, processes, and secrets are out of reach. |
 | 🔁 **Four web servers** | nginx, Apache, OpenLiteSpeed, and Caddy — switch the whole server from the panel, without dropping a request. |
-| 🪶 **Light at rest** | Each client's PHP starts on the first visit and sleeps when idle, so hundreds of accounts idle on little memory. |
+| ⚡ **Light at rest** | Each client's PHP starts on the first visit and sleeps when idle, so hundreds of accounts idle on little memory. |
 | ✉️ **Inbox-ready email** | Postfix, Dovecot, and Rspamd with DKIM, SPF, DMARC, and BIMI — plus webmail and mailing lists. |
 | 💾 **Backups you can trust** | Per-account backups and a full server rebuild from backup onto an empty machine. |
 | ⚡ **One-click apps** | WordPress, Laravel, Mage-OS, Node.js, and Python. |

@@ -2,6 +2,13 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.66.0 — 2027-01-02 — Stable version, amd64 and ARM
+- **Stable version** for both processors: amd64 and 64-bit ARM.
+- **General security audit of all the code.** Static analysis, known vulnerabilities, race detector and fuzzing on the panel and the license server; the whole test suite also ran for ARM. On a server with 560 accounts: 6,720 isolation checks, 0 failed; 264 addresses of the panel tried with the session of another customer, 0 answered.
+- **Fixed (low):** programs of a customer could list folders that hold the names of other customers (databases, PHP sockets, system groups). Only names could be seen, never data. These lists are now closed.
+- **Fixed:** if an update was interrupted and the panel went back, some websites could keep settings of the newer version. The version before now writes all of them again.
+- Measured: update from 1.65.0 with 560 accounts, 2,110 requests to a website meanwhile, 0 failed.
+
 ## 1.65.0 — 2027-01-02 — Full SEO audit in the panel
 - **New: SEO audit** (SEO & Speed → SEO audit). Reads up to 200 pages of a website from the server itself, makes more than 90 checks and gives seven marks: technical, content, titles and links, structured data, speed, readiness for AI, pictures. The findings come as a plan, most important first, with the exact pages and a **Repair** button where the server can do it.
 - Repeats every week or month on request, compares with the audit before (solved, new, changed pages) and emails the owner if the score falls by 5 points or more.

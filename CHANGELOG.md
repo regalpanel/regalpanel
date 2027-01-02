@@ -2,6 +2,15 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.65.0 — 2027-01-02 — Full SEO audit in the panel
+- **New: SEO audit** (SEO & Speed → SEO audit). Reads up to 200 pages of a website from the server itself, makes more than 90 checks and gives seven marks: technical, content, titles and links, structured data, speed, readiness for AI, pictures. The findings come as a plan, most important first, with the exact pages and a **Repair** button where the server can do it.
+- Repeats every week or month on request, compares with the audit before (solved, new, changed pages) and emails the owner if the score falls by 5 points or more.
+- With a connected Google account it lists the searches where the website is close to the first page.
+- **New: SEO tools.** Live preview of the Google result, a generator for structured data (JSON-LD) and for hreflang codes.
+- The report can be downloaded as a page, and all pages as CSV.
+- **ARM servers (64-bit):** a package of its own. Tested on Ubuntu 24.04 in an emulated ARM system: installation, a hosting account with PHP, a database and a mailbox, Node.js, and the SEO audit. OpenSearch now takes the ARM build there.
+- Measured: 200 pages read and judged in under 3 seconds on a 2-core test server; 5,438 requests to a website during a panel update, 0 failed.
+
 ## 1.64.0 — 2027-01-02 — Switching the web server without a second restart
 - **Fixed:** if the automatic check ran at the exact moment the web server was being switched, it restarted it once more and websites could answer with error 502 for almost a second. A round now waits for the change to finish.
 - Before any automatic repair, the panel checks once more whether the problem is still there.

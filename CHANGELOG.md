@@ -2,6 +2,14 @@
 
 All notable changes to RegalPanel. Dates are UTC. This is a high-level summary; security entries describe what was fixed, not how to exploit it.
 
+## 1.64.0 — 2027-01-02 — Switching the web server without a second restart
+- **Fixed:** if the automatic check ran at the exact moment the web server was being switched, it restarted it once more and websites could answer with error 502 for almost a second. A round now waits for the change to finish.
+- Before any automatic repair, the panel checks once more whether the problem is still there.
+- When the certificate for webmail is renewed, the web server reads it again without stopping.
+
+## 1.63.0 — 2027-01-02 — Less memory with many accounts
+- **Fixed:** the automatic background check woke the PHP of every website at once. It now opens only a few sleeping websites each round and checks the rest without waking them. On a server with about 500 accounts, idle memory drops from several GB to about 1 GB.
+
 ## 1.62.0 — 2027-01-01 — Your logo with the Pro license
 - With **Pro**, the panel's logo can be replaced with your company's (Appearance → Logo): in the panel, on the sign-in page and in the emails the panel sends. The name, colours and the rest of the brand stay in **Unlimited**.
 - **Fixed:** after a move to a license without a brand, the old logo could still appear in the emails sent by the panel.

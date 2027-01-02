@@ -11,7 +11,7 @@ Websites, email, DNS, SSL, databases, backup and WordPress, with resellers and W
 <a href="https://www.regalpanel.net/demo/">Live demo</a> ·
 <a href="https://www.regalpanel.net/free-hosting-control-panel/">Free license</a> ·
 <a href="https://www.regalpanel.net/docs/">Documentation</a> ·
-<a href="https://www.regalpanel.net/tests">Tests &amp; evidence</a> ·
+<a href="https://www.regalpanel.net/tests/">Tests &amp; evidence</a> ·
 <a href="docs/ARCHITECTURE.md">Architecture</a> ·
 <a href="docs/SECURITY.md">Security</a>
 
@@ -205,7 +205,7 @@ RegalPanel runs as a few small services so the web side never holds root:
 
 ## 📊 Tested, with numbers
 
-Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://www.regalpanel.net/tests).
+Our **own** measurements on test machines — not an independent audit. Full detail, and how to repeat each test, on the [tests page](https://www.regalpanel.net/tests/).
 
 **Security self-audit (our own, not a third party):** a read-only audit on a test server — code review plus automated checks of authorization, tenant isolation, TLS, the licensing, injection/traversal/SSRF, open-relay/open-resolver, and the kernel sandbox — found **0 critical or high issues**, and **cross-tenant isolation was confirmed from the API** (a logged-in client cannot read another account's data). A third-party audit is still **not** done.
 
@@ -274,7 +274,7 @@ Accounts are moved over SSH or from backup files, with websites, databases, mail
 - [Architecture](docs/ARCHITECTURE.md)
 - [Security model](docs/SECURITY.md)
 - [Changelog](CHANGELOG.md)
-- [Tests &amp; evidence](https://www.regalpanel.net/tests)
+- [Tests &amp; evidence](https://www.regalpanel.net/tests/)
 
 ## 📬 Contact
 

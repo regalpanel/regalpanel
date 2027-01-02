@@ -34,4 +34,4 @@ PHP runs as a per-account service that is socket-activated: it starts on the fir
 
 - Ubuntu 24.04 LTS / 26.04 LTS
 - AlmaLinux / Rocky Linux
-- 64-bit (amd64)
+- 64-bit: amd64 and ARM64

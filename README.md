@@ -59,7 +59,7 @@ It is written in Go, runs as a few small services, and is designed so that a sin
 | | |
 |---|---|
 | **Operating system** | Ubuntu 22.04 / 24.04 / 26.04 LTS, Debian 12 / 13, AlmaLinux or Rocky Linux 9 / 10 |
-| **Architecture** | 64-bit (amd64) |
+| **Architecture** | 64-bit: amd64 and ARM64 |
 | **Server** | A clean install — don't pre-install Apache, MySQL, PHP, etc.; RegalPanel sets them up |
 | **Access** | `root` over SSH, and one static IPv4 address |
 | **DNS** | A hostname that points to the server (the installer checks it and can wait for DNS) |
@@ -199,7 +199,7 @@ RegalPanel runs as a few small services so the web side never holds root:
 | `rgrootd` | The privileged worker — a fixed set of typed, audited operations. No general command channel. |
 | License server | Issues and verifies licenses and relays signed updates. |
 
-**Supported:** Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, AlmaLinux / Rocky Linux 9 / 10 · **Architecture:** 64-bit (amd64). More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+**Supported:** Ubuntu 22.04 / 24.04 / 26.04, Debian 12 / 13, AlmaLinux / Rocky Linux 9 / 10 · **Architecture:** 64-bit: amd64 and ARM64. More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ---
 
@@ -238,7 +238,7 @@ Median of 3 runs, 0 failed; traffic on 20 websites, 20 requests at a time over k
 - Panel stopped for 60 s: **25,204 requests served, 0 failed** (sites don't depend on the panel being up).
 
 **Isolation &amp; recovery**
-- **3,528 isolation checks** across 294 accounts, **0 failures**.
+- **6,720 isolation checks** across 560 accounts (1.66.0), **0 failures**.
 - A lost server rebuilt from backup onto an empty machine: **11 accounts in 116 s**, databases identical row by row.
 
 **Code quality**

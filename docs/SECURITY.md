@@ -6,7 +6,7 @@ RegalPanel is built so that accounts are isolated, privileged actions are narrow
 
 - One Linux user per account; nothing runs as a shared web user across clients.
 - **RegalCage** uses systemd sandboxing, mount namespaces, a private `/tmp`, and seccomp to keep each account's files, processes, and secrets out of reach of the others.
-- A built-in test (Security → RegalCage) runs from inside each account and checks that isolation holds. In our tests: 3,528 checks across 294 accounts, 0 failures.
+- A built-in test (Security → RegalCage) runs from inside each account and checks that isolation holds. In our tests: 6,720 checks across 560 accounts, 0 failures.
 
 ## Least privilege
 
